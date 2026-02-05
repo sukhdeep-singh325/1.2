@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Interface</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .bank-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .balance {
+      text-align: center;
+      font-size: 22px;
+      margin: 15px 0;
+      color: #4caf50;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin: 15px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+
+    button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .deposit {
+      background: #4caf50;
+      color: white;
+    }
+
+    .deposit:hover {
+      background: #45a049;
+    }
+
+    .withdraw {
+      background: #f44336;
+      color: white;
+    }
+
+    .withdraw:hover {
+      background: #d32f2f;
+    }
+
+    @media (max-width: 500px) {
+      .bank-container {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bank-container">
+    <h1>My Bank</h1>
+    <div class="balance">Balance: ₹<span id="balance">0</span></div>
+
+    <div class="form-group">
+      <label for="amount">Enter Amount:</label>
+      <input type="number" id="amount" placeholder="Enter amount">
+    </div>
+
+    <div class="btn-group">
+      <button class="deposit" onclick="deposit()">Deposit</button>
+      <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+  </div>
+
+  <script>
+    let balance = 0;
+
+    function deposit() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (!isNaN(amount) && amount > 0) {
+        balance += amount;
+        updateBalance();
+      } else {
+        alert("Please enter a valid deposit amount.");
+      }
+    }
+
+    function withdraw() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (!isNaN(amount) && amount > 0) {
+        if (amount <= balance) {
+          balance -= amount;
+          updateBalance();
+        } else {
+          alert("Insufficient balance!");
+        }
+      } else {
+        alert("Please enter a valid withdrawal amount.");
+      }
+    }
+
+    function updateBalance() {
+      document.getElementById("balance").textContent = balance.toFixed(2);
+      document.getElementById("amount").value = "";
+    }
+  </script>
+</body>
+</html>
